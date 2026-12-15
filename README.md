@@ -10,16 +10,16 @@ An architecture diagram shows exactly that. It's also the first thing you show w
 
 Add an architecture diagram to the README of your repo. Keep it to one screen. It answers four questions.
 
-**1. Where does it run?**<br>
+**1. Where does it run?**\
 Every device, server and service involved: a phone, a laptop, a big screen, a Node server, a database, an Arduino, an external API.
 
-**2. What is it built with?**<br>
+**2. What is it built with?**\
 The main libraries and Web APIs for each part, and the functions that do the work: Vite, GSAP, Three.js, Web Serial, `fetch()`, …
 
-**3. Where is it deployed?**<br>
+**3. Where is it deployed?**\
 The host of every part, and how your code gets there from GitHub. Some parts aren't hosted: they run locally or are uploaded to a board.
 
-**4. How does the data flow?**<br>
+**4. How does the data flow?**\
 The numbered steps of your main interaction: what someone does, and what they get back, from the moment they act until they see the result. Show which parts pass it on to each other: your own files, the libraries and the services.
 
 Too much for one diagram? Split it in two, like the examples below: one for the data flow (questions 1, 2 and 4) and one for deployment (question 3).
@@ -32,11 +32,11 @@ Use any tool you like: pen and paper, Figma, Excalidraw, Mermaid, … There are 
 
 ### Static website
 
-Everything runs on the phone, after it loads the site. 
+Everything runs on the phone, after it loads the site.
 
 Drawn in Mermaid.
 
-**Data flow**
+#### Data flow
 
 ```mermaid
 flowchart LR
@@ -61,7 +61,7 @@ flowchart LR
 4. `main.js` picks an answer from `content.json` and plays the GSAP reveal timeline.
 5. GSAP animates the answer card onto the screen: "You're not the only one who wondered this."
 
-**Deployment**
+#### Deployment
 
 ```mermaid
 flowchart LR
@@ -79,11 +79,11 @@ GitHub stores your code. Every push starts a build on Vercel, which serves the f
 
 ### API
 
-A phone, a serverless function and an external API. 
+A phone, a serverless function and an external API.
 
 Drawn as a sketch.
 
-**Data flow**
+#### Data flow
 
 ![Data flow of Leafcheck: a phone, a serverless function and the Claude API](images/api-flow.png)
 
@@ -97,7 +97,7 @@ Drawn as a sketch.
 8. `main.js` fills the result card and plays the GSAP timeline.
 9. GSAP reveals the advice on the screen, next to the photo.
 
-**Deployment**
+#### Deployment
 
 ![Deployment of Leafcheck: your laptop, GitHub and Vercel](images/api-deploy.png)
 
@@ -105,11 +105,11 @@ Every push to GitHub starts a build on Vercel. Vercel serves the built files in 
 
 ### Real-time
 
-Many phones and one big screen, through a server. 
+Many phones and one big screen, through a server.
 
 Drawn in the style of a design tool.
 
-**Data flow**
+#### Data flow
 
 ![Data flow of Mosaic: many phones, a Node server and a big screen](images/realtime-flow.png)
 
@@ -122,7 +122,7 @@ Drawn in the style of a design tool.
 7. GSAP scales the tile in, inside the Three.js scene (`InstancedMesh`).
 8. Everyone in the room sees the mosaic grow.
 
-**Deployment**
+#### Deployment
 
 ![Deployment of Mosaic: your laptop, GitHub, Netlify and Render](images/realtime-deploy.png)
 
@@ -130,11 +130,11 @@ Every push to GitHub updates two hosts. Netlify builds the Vite app and serves i
 
 ### Hardware
 
-An Arduino, a laptop and a database. 
+An Arduino, a laptop and a database.
 
 Drawn in the style of pen and paper.
 
-**Data flow**
+#### Data flow
 
 ![Data flow of Doomwheel: an Arduino, a laptop and a database](images/hardware-flow.png)
 
@@ -149,7 +149,7 @@ Drawn in the style of pen and paper.
 9. `db.js` puts the result on the screen.
 10. The visitor sees: "You noticed at post 12. Most visitors: post 19."
 
-**Deployment**
+#### Deployment
 
 ![Deployment of Doomwheel: your laptop, GitHub, Vercel, the Arduino and Supabase](images/hardware-deploy.png)
 
@@ -159,7 +159,7 @@ The web app goes from GitHub to Vercel on every push. The laptop in the hallway 
 
 AI may help you draw it, as long as the diagrams match your code and you can explain them. If your course asks you to document AI use, note these prompts. Use them in a tool that can read your repo (Claude Code, Copilot, Cursor).
 
-**Draft from code**<br>
+**Draft from code**\
 Get a first version of both diagrams from your repo. Fill in your main interaction, and pick a format:
 
 - **Mermaid**: code you paste in your README, where GitHub draws it. You can also paste it into Excalidraw (*Mermaid to Excalidraw*) or [mermaid.live](https://mermaid.live) to restyle it or export an image.
@@ -189,7 +189,7 @@ Under each diagram, explain it in one sentence per number (data flow) or per hos
 If something isn't clear from the code, such as the host, a URL or how the database is set up, ask me instead of guessing.
 ```
 
-**Check your diagrams**<br>
+**Check your diagrams**\
 Find what's missing or wrong, once the diagrams are in your README.
 
 ```text
@@ -209,7 +209,7 @@ Deployment
 Don't redraw the diagrams. Only list the differences, with a reference to the file.
 ```
 
-**Practise explaining it**<br>
+**Practise explaining it**\
 Answer in your own words, without looking at the code.
 
 ```text
