@@ -4,22 +4,22 @@ Someone who has never seen your project should understand how it is built in 30 
 
 An architecture diagram shows exactly that. It's also the first thing you show whenever you explain your code: in a presentation, at a jury or in a code review.
 
-![Architecture of Leafcheck: a phone, a serverless function and an AI API](images/api-flow.png)
+![An architecture diagram with the four questions pointed out: where it runs, what it's built with, where it's deployed and how the data flows](images/overview.png)
 
 ## How
 
 Add an architecture diagram to the README of your repo. Keep it to one screen. It answers four questions.
 
-**1. Where does it run?**
+**1. Where does it run?**<br>
 Every device, server and service involved: a phone, a laptop, a big screen, a Node server, a database, an Arduino, an external API.
 
-**2. What is it built with?**
+**2. What is it built with?**<br>
 The main libraries and Web APIs for each part, and the functions that do the work: Vite, GSAP, Three.js, Web Serial, `fetch()`, …
 
-**3. Where is it deployed?**
+**3. Where is it deployed?**<br>
 The host of every part, and how your code gets there from GitHub. Some parts aren't hosted: they run locally or are uploaded to a board.
 
-**4. How does the data flow?**
+**4. How does the data flow?**<br>
 The numbered steps of your main interaction: what someone does, and what they get back, from the moment they act until they see the result. Show which parts pass it on to each other: your own files, the libraries and the services.
 
 Too much for one diagram? Split it in two, like the examples below: one for the data flow (questions 1, 2 and 4) and one for deployment (question 3).
@@ -157,44 +157,72 @@ The web app goes from GitHub to Vercel on every push. The laptop in the hallway 
 
 ## Prompts
 
-AI may help you draw it, as long as the diagram matches your code and you can explain it. If your course asks you to document AI use, note these prompts. Use them in a tool that can read your repo (Claude Code, Copilot, Cursor).
+AI may help you draw it, as long as the diagrams match your code and you can explain them. If your course asks you to document AI use, note these prompts. Use them in a tool that can read your repo (Claude Code, Copilot, Cursor).
 
-**Draft from code.** Get a first diagram from your repo. Fill in your main interaction first.
+**Draft from code**<br>
+Get a first version of both diagrams from your repo. Fill in your main interaction, and pick a format:
+
+- **Mermaid**: code you paste in your README, where GitHub draws it. You can also paste it into Excalidraw (*Mermaid to Excalidraw*) or [mermaid.live](https://mermaid.live) to restyle it or export an image.
+- **SVG**: an image file you add to your repo and show in your README.
+- **Drawing plan**: a list of every box, part and arrow, so you draw it yourself on paper, in Figma or in Excalidraw.
 
 ```text
-Read this repository and draw its architecture as a Mermaid flowchart (flowchart LR) for my README.
+Read this repository and make two architecture diagrams for my README: one for the data flow, one for deployment.
 
 My main interaction: [what someone does, and what they get back, in one sentence]
+Format: [Mermaid flowcharts (flowchart LR) | one SVG file per diagram in docs/ | a drawing plan: a list of every box, part and arrow, so I can draw it myself]
 
-The diagram answers four questions:
-1. Where does it run? One box per device, server or service: phone, laptop, big screen, Node server, database, Arduino, external API.
-2. What is it built with? Inside each box, the main libraries and Web APIs it uses. Only what is in package.json or the code.
-3. Where is it deployed? The host of each part, or how it gets there (local, Arduino IDE, …).
-4. How does the data flow? Numbered arrows 1, 2, 3 for the main interaction, with one or two words each.
+Diagram 1: data flow
+- One frame per device, server or service where the code runs: phone, laptop, big screen, Node server, database, Arduino, external API. Put the browser or runtime in its title.
+- Inside each frame, one box per part that plays a role in the main interaction: my own files (main.js, server.js, …), the libraries (GSAP, Three.js, Socket.IO, supabase-js, …), Web APIs (Web Serial, getUserMedia, localStorage, …) and database tables. In each box, the function that does the work, such as fetch(), socket.emit('tile') or gsap.to().
+- Numbered arrows 1, 2, 3, … between those parts, in the order the code runs, from the moment the person acts until they see the result. Label each with one or two words, and add the protocol where data leaves a device (HTTPS, WebSocket, USB serial).
+- End with an arrow back to the person: what they see or hear.
 
-Keep it small: at most 6 boxes. Under the diagram, explain each number in one sentence.
-If something isn't clear from the code, such as the host, ask me instead of guessing.
+Diagram 2: deployment
+- Dotted arrows from my laptop to the GitHub repo to each host (Vercel, Netlify, Render, Supabase, …) to the device that uses it.
+- In each box: the build or start command (npm run build, node server.js, …) and the URL if the code or config shows it.
+- Name the environment variables each host needs, never their values.
+- Also show what doesn't come from GitHub: code uploaded to a board with the Arduino IDE, tables created in a dashboard instead of with migrations, external APIs you only call.
+
+Only use what is in package.json, the config files or the code. Leave out parts that don't play a role in the main interaction.
+Under each diagram, explain it in one sentence per number (data flow) or per host (deployment), naming the file and function.
+If something isn't clear from the code, such as the host, a URL or how the database is set up, ask me instead of guessing.
 ```
 
-**Check your diagram.** Find what's missing or wrong, once the diagram is in your README.
+**Check your diagrams**<br>
+Find what's missing or wrong, once the diagrams are in your README.
 
 ```text
-Compare the architecture diagram in my README with the code in this repository.
+Compare the architecture diagrams in my README with the code and the config in this repository.
 
-1. Which devices, servers, services, libraries or hosts are in the code but missing from the diagram?
-2. What is in the diagram but not in the code?
-3. Does each numbered step match what the code really does? Name the file and function for each step.
+Data flow
+1. Which devices, servers, services, files, libraries or Web APIs play a role in the main interaction but are missing from the diagram?
+2. What is in the diagram but not in the code, or named differently (files, functions, tables, events)?
+3. Does each numbered step match what the code really does, in that order? Name the file and function for each step.
+4. Is there a step back to the person, showing what they see?
 
-Don't redraw the diagram. Only list the differences.
+Deployment
+5. Does each part have a host, and does the diagram show how the code gets there (git push, build command, Arduino IDE, migrations)?
+6. Do the build commands, start commands and environment variables match package.json and the config files?
+7. Is any secret (API key, password, .env file) committed to the repository?
+
+Don't redraw the diagrams. Only list the differences, with a reference to the file.
 ```
 
-**Practise explaining it.** Answer in your own words, without looking at the code.
+**Practise explaining it**<br>
+Answer in your own words, without looking at the code.
 
 ```text
-You are a reviewer (teacher, jury member or developer) of a student project. Read the architecture diagram in my README and the code in this repository.
+You are a reviewer (teacher, jury member or developer) of a student project. Read the architecture diagrams in my README and the code in this repository.
 
-Ask me 5 questions about this architecture, one at a time. Wait for my answer before the next one.
+Ask me 6 questions about this architecture, one at a time. Wait for my answer before the next one.
 After each answer, tell me briefly what was right, and what was unclear or wrong, with a reference to the code.
 
-Ask about things like: why this library or host, where data is stored, what happens when the connection, server or external service fails, and what the person sees while something loads.
+Ask at least one question about each of these:
+- the data flow: what happens between two numbered steps, and which file or function does it
+- a library choice: why this library, and what it does that you couldn't easily do yourself
+- data: where it is stored, and what is lost on a reload or a restart
+- failure: what happens when the connection, the server or an external service fails, and what the person sees while something loads
+- deployment: what happens after a git push, and how the database or the board gets its code
+- secrets: where the keys live, and why they are not in the repository
 ```
