@@ -62,7 +62,7 @@ Each one shows a different setup:
 
 ## Prompts
 
-AI may help you draw it, as long as the diagrams match your code and you can explain them. If your course asks you to document AI use, note these prompts. Use them in a tool that can read your repo (Claude Code, Copilot, Cursor).
+AI may help you draw it, as long as the diagrams match your code and you can explain them.
 
 - [Draft from code](prompts/draft-from-code.md): get a first version of both diagrams from your repo.
 - [Check your diagrams](prompts/check-your-diagrams.md): find what's missing or wrong, once the diagrams are in your README.
