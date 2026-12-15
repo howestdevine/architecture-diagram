@@ -4,13 +4,13 @@ Someone who has never seen your project should understand how it is built in 30 
 
  Which devices and servers are involved, what runs on each of them, and how the data moves between them when someone uses it. An architecture diagram shows exactly that. It's also the first thing you show whenever you explain your code: in a presentation, at a jury or in a code review.
 
-## How
+## How?
 
 Add an architecture diagram to the README of your repo.
 
 Use any tool you like: pen and paper, Figma, Excalidraw, Mermaid, … There are no fixed rules for boxes or arrows, as long as the diagram answers the four questions. Check the examples below.
 
-Keep it to one screen. It answers four questions.
+Keep it to one screen. It answers four questions:
 
 **1. Where does it run?**\
 Every device, server and service involved: a phone, a laptop, a big screen, a Node server, a database, an Arduino, an external API.
