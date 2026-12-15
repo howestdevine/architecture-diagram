@@ -4,11 +4,11 @@ Someone who has never seen your project should understand how it is built in 30 
 
  Which devices and servers are involved, what runs on each of them, and how the data moves between them when someone uses it. An architecture diagram shows exactly that. It's also the first thing you show whenever you explain your code: in a presentation, at a jury or in a code review.
 
-![Example as one diagram, with the four questions pointed out: where it runs, what it's built with, where it's deployed and how the data flows](images/intro.png)
-
 ## How
 
 Add an architecture diagram to the README of your repo.
+
+Use any tool you like: pen and paper, Figma, Excalidraw, Mermaid, … There are no fixed rules for boxes or arrows, as long as the diagram answers the four questions. Check the examples below.
 
 Keep it to one screen. It answers four questions.
 
@@ -24,39 +24,13 @@ The host of every part, and how your code gets there from GitHub. Some parts are
 **4. How does the data flow?**\
 The numbered steps of your main interaction: what someone does, and what they get back, from the moment they act until they see the result. Show which parts pass it on to each other: your own files, the libraries and the services.
 
-Too much for one diagram? Split it in two, like the examples below: one for the data flow (questions 1, 2 and 4) and one for deployment (question 3).
+Too much for one diagram? Split it in two, like the example below: one for the data flow (questions 1, 2 and 4) and one for deployment (question 3).
 
-## How to draw it
+## Example
 
-Use any tool you like: pen and paper, Figma, Excalidraw, Mermaid, … There are no fixed rules for boxes or arrows, as long as the diagram answers the four questions. Check the examples below: each one shows a different setup.
+The examples all use the same sketch style and the same colours: blue for your own files, orange for libraries and Web APIs, purple for data and external services, green for hardware, yellow for your laptop and grey for GitHub and the hosts. Numbered arrows are the data flow, dashed arrows are deployment.
 
-## Examples
-
-All examples use the same sketch style and the same colours: blue for your own files, orange for libraries and Web APIs, purple for data and external services, green for hardware, yellow for your laptop and grey for GitHub and the hosts. Numbered arrows are the data flow, dashed arrows are deployment.
-
-### Static website
-
-Everything runs on the phone, after it loads the site.
-
-#### Data flow
-
-![Data flow of Unsaid: everything runs on the phone](images/static-flow.png)
-
-1. Someone types a question they would never ask out loud.
-2. On submit, the form hands the question to `main.js`.
-3. `saveQuestion()` stores it with `localStorage.setItem()`, on this phone only. Nothing goes to a server.
-4. `main.js` picks an answer from `content.json` and plays the GSAP reveal timeline.
-5. GSAP animates the answer card onto the screen: "You're not the only one who wondered this."
-
-#### Deployment
-
-![Deployment of Unsaid: your laptop, GitHub and Vercel](images/static-deploy.png)
-
-GitHub stores your code. Every push starts a build on Vercel, which serves the files in `dist/` to the phone.
-
-### API
-
-A phone, a serverless function and an external API.
+A web app, a serverless function and an external API.
 
 #### Data flow
 
@@ -78,53 +52,13 @@ A phone, a serverless function and an external API.
 
 Every push to GitHub starts a build on Vercel. Vercel serves the built files in `dist/` and runs `api/diagnose.js` as a serverless function. The API key is never pushed: on your laptop it is in `.env.local`, which is in `.gitignore`, and on Vercel it is an environment variable. The Claude API isn't deployed by you: you only call it.
 
-### Real-time
+### More examples
 
-Many phones and one big screen, through a server.
+Each one shows a different setup:
 
-#### Data flow
-
-![Data flow of Mosaic: many phones, a Node server and a big screen](images/realtime-flow.png)
-
-1. Someone picks a colour in the UI on their phone.
-2. A tap hands the tile to `main.js`.
-3. `emit('tile')` sends it to the server over a WebSocket (`socket.io-client` → Socket.IO).
-4. `server.js` writes the colour into `mosaic[]`, an array in memory.
-5. `io.emit('state')` sends the new mosaic to the big screen.
-6. On `'state'`, the big screen's `main.js` adds the new tile and hands it to GSAP.
-7. GSAP scales the tile in, inside the Three.js scene (`InstancedMesh`).
-8. Everyone in the room sees the mosaic grow.
-
-#### Deployment
-
-![Deployment of Mosaic: your laptop, GitHub, Netlify and Render](images/realtime-deploy.png)
-
-Every push to GitHub updates two hosts. Netlify builds the Vite app and serves it to the phones and the big screen. `VITE_SERVER_URL` tells the app where the server is. Render runs the Node server with `node server.js`. The mosaic only lives in the server's memory, so a restart clears it.
-
-### Hardware
-
-An Arduino, a laptop and a database.
-
-#### Data flow
-
-![Data flow of Doomwheel: an Arduino, a laptop and a database](images/hardware-flow.png)
-
-1. The visitor turns the wheel to scroll a fictional feed, or presses the button when it starts to feel off.
-2. `sketch.ino` reads the encoder and button pins.
-3. It sends the values over USB with `Serial.println()`. In Chrome, `serial.js` reads them with Web Serial.
-4. The wheel position goes to GSAP.
-5. `gsap.to(feed)` scrolls the feed on the screen.
-6. A button press goes to `db.js`.
-7. `supabase-js` inserts the post number into the `noticed` table.
-8. `rpc('average')` returns the average post number of all visitors.
-9. `db.js` puts the result on the screen.
-10. The visitor sees: "You noticed at post 12. Most visitors: post 19."
-
-#### Deployment
-
-![Deployment of Doomwheel: your laptop, GitHub, Vercel, the Arduino and Supabase](images/hardware-deploy.png)
-
-The web app goes from GitHub to Vercel on every push. The laptop in the hallway opens it full screen in Chrome. The `noticed` table and the `average()` function are migrations in `supabase/migrations/`, and a GitHub Action runs `supabase db push`. The Supabase keys are environment variables in Vercel. The Arduino sketch is uploaded from the Arduino IDE over USB.
+- [Static website](examples/static-website.md): everything runs on the phone, after it loads the site.
+- [Real-time](examples/real-time.md): many phones and one big screen, through a server.
+- [Hardware](examples/hardware.md): an Arduino, a laptop and a database.
 
 ## Prompts
 
