@@ -4,7 +4,7 @@ Someone who has never seen your project should understand how it is built in 30 
 
 An architecture diagram shows exactly that. It's also the first thing you show whenever you explain your code: in a presentation, at a jury or in a code review.
 
-![An architecture diagram with the four questions pointed out: where it runs, what it's built with, where it's deployed and how the data flows](images/overview.png)
+![The API example as one diagram, with the four questions pointed out: where it runs, what it's built with, where it's deployed and how the data flows](images/overview.png)
 
 ## How
 
@@ -26,34 +26,19 @@ Too much for one diagram? Split it in two, like the examples below: one for the 
 
 ## How to draw it
 
-Use any tool you like: pen and paper, Figma, Excalidraw, Mermaid, … There are no fixed rules for boxes or arrows, as long as the diagram answers the four questions. Check the examples below: each one is drawn in a different way.
+Use any tool you like: pen and paper, Figma, Excalidraw, Mermaid, … There are no fixed rules for boxes or arrows, as long as the diagram answers the four questions. Check the examples below: each one shows a different setup.
 
 ## Examples
+
+All examples use the same sketch style and the same colours: blue for your own files, orange for libraries and Web APIs, purple for data and external services, green for hardware, yellow for your laptop and grey for GitHub and the hosts. Numbered arrows are the data flow, dashed arrows are deployment.
 
 ### Static website
 
 Everything runs on the phone, after it loads the site.
 
-Drawn in Mermaid.
-
 #### Data flow
 
-```mermaid
-flowchart LR
-  person((Person))
-  subgraph phone["Phone · Safari / Chrome · Vite app"]
-    screen["Screen<br/>index.html · CSS"]
-    main["main.js<br/>saveQuestion()<br/>answers from content.json"]
-    gsap["GSAP<br/>reveal timeline"]
-    store[("localStorage<br/>saved questions")]
-  end
-
-  person -->|1 types| screen
-  screen -->|2 submit| main
-  main -->|3 setItem| store
-  main -->|4 play| gsap
-  gsap -->|5 reveal| screen
-```
+![Data flow of Unsaid: everything runs on the phone](images/static-flow.png)
 
 1. Someone types a question they would never ask out loud.
 2. On submit, the form hands the question to `main.js`.
@@ -63,25 +48,13 @@ flowchart LR
 
 #### Deployment
 
-```mermaid
-flowchart LR
-  laptop["Your laptop<br/>npm run dev"]
-  repo[("GitHub repo<br/>stores your code")]
-  vercel["Vercel<br/>npm run build → dist/"]
-  phone["Phone<br/>unsaid.vercel.app"]
-
-  laptop -.->|git push| repo
-  repo -.->|starts a build| vercel
-  vercel -.->|HTML, CSS, JS| phone
-```
+![Deployment of Unsaid: your laptop, GitHub and Vercel](images/static-deploy.png)
 
 GitHub stores your code. Every push starts a build on Vercel, which serves the files in `dist/` to the phone.
 
 ### API
 
 A phone, a serverless function and an external API.
-
-Drawn as a sketch.
 
 #### Data flow
 
@@ -107,8 +80,6 @@ Every push to GitHub starts a build on Vercel. Vercel serves the built files in 
 
 Many phones and one big screen, through a server.
 
-Drawn in the style of a design tool.
-
 #### Data flow
 
 ![Data flow of Mosaic: many phones, a Node server and a big screen](images/realtime-flow.png)
@@ -131,8 +102,6 @@ Every push to GitHub updates two hosts. Netlify builds the Vite app and serves i
 ### Hardware
 
 An Arduino, a laptop and a database.
-
-Drawn in the style of pen and paper.
 
 #### Data flow
 
@@ -162,7 +131,8 @@ AI may help you draw it, as long as the diagrams match your code and you can exp
 **Draft from code**\
 Get a first version of both diagrams from your repo. Fill in your main interaction, and pick a format:
 
-- **Mermaid**: code you paste in your README, where GitHub draws it. You can also paste it into Excalidraw (*Mermaid to Excalidraw*) or [mermaid.live](https://mermaid.live) to restyle it or export an image.
+- **Sketch, like the examples**: ask for Mermaid and paste it into Excalidraw (*More tools → Mermaid to Excalidraw*). Tidy it up, colour the boxes and export a PNG.
+- **Mermaid**: code you paste in your README, where GitHub draws it. You can also restyle it or export an image on [mermaid.live](https://mermaid.live).
 - **SVG**: an image file you add to your repo and show in your README.
 - **Drawing plan**: a list of every box, part and arrow, so you draw it yourself on paper, in Figma or in Excalidraw.
 
@@ -175,6 +145,7 @@ Format: [Mermaid flowcharts (flowchart LR) | one SVG file per diagram in docs/ |
 Diagram 1: data flow
 - One frame per device, server or service where the code runs: phone, laptop, big screen, Node server, database, Arduino, external API. Put the browser or runtime in its title.
 - Inside each frame, one box per part that plays a role in the main interaction: my own files (main.js, server.js, …), the libraries (GSAP, Three.js, Socket.IO, supabase-js, …), Web APIs (Web Serial, getUserMedia, localStorage, …) and database tables. In each box, the function that does the work, such as fetch(), socket.emit('tile') or gsap.to().
+- Colour the boxes by kind: blue for my own files, orange for libraries and Web APIs, purple for data and external services, green for hardware.
 - Numbered arrows 1, 2, 3, … between those parts, in the order the code runs, from the moment the person acts until they see the result. Label each with one or two words, and add the protocol where data leaves a device (HTTPS, WebSocket, USB serial).
 - End with an arrow back to the person: what they see or hear.
 
