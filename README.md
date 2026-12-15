@@ -4,7 +4,7 @@ Someone who has never seen your project should understand how it is built in 30 
 
  Which devices and servers are involved, what runs on each of them, and how the data moves between them when someone uses it. An architecture diagram shows exactly that. It's also the first thing you show whenever you explain your code: in a presentation, at a jury or in a code review.
 
-![Example as one diagram, with the four questions pointed out: where it runs, what it's built with, where it's deployed and how the data flows](images/overview.png)
+![Example as one diagram, with the four questions pointed out: where it runs, what it's built with, where it's deployed and how the data flows](images/intro.png)
 
 ## How
 
