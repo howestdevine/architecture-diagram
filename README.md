@@ -10,13 +10,17 @@ An architecture diagram shows exactly that. It's also the first thing you show w
 
 Add an architecture diagram to the README of your repo. Keep it to one screen. It answers four questions.
 
-**1. Where does it run?** Every device, server and service involved: a phone, a laptop, a big screen, a Node server, a database, an Arduino, an external API.
+**1. Where does it run?**
+Every device, server and service involved: a phone, a laptop, a big screen, a Node server, a database, an Arduino, an external API.
 
-**2. What is it built with?** The main libraries and Web APIs for each part, and the functions that do the work: Vite, GSAP, Three.js, Web Serial, `fetch()`, …
+**2. What is it built with?**
+The main libraries and Web APIs for each part, and the functions that do the work: Vite, GSAP, Three.js, Web Serial, `fetch()`, …
 
-**3. Where is it deployed?** The host of every part, and how your code gets there from GitHub. Some parts aren't hosted: they run locally or are uploaded to a board.
+**3. Where is it deployed?**
+The host of every part, and how your code gets there from GitHub. Some parts aren't hosted: they run locally or are uploaded to a board.
 
-**4. How does the data flow?** The numbered steps of your main interaction: what someone does, and what they get back, from the moment they act until they see the result. Show which parts pass it on to each other: your own files, the libraries and the services.
+**4. How does the data flow?**
+The numbered steps of your main interaction: what someone does, and what they get back, from the moment they act until they see the result. Show which parts pass it on to each other: your own files, the libraries and the services.
 
 Too much for one diagram? Split it in two, like the examples below: one for the data flow (questions 1, 2 and 4) and one for deployment (question 3).
 
@@ -28,7 +32,9 @@ Use any tool you like: pen and paper, Figma, Excalidraw, Mermaid, … There are 
 
 ### Static website
 
-Everything runs on the phone, after it loads the site. Drawn in Mermaid.
+Everything runs on the phone, after it loads the site. 
+
+Drawn in Mermaid.
 
 **Data flow**
 
@@ -73,7 +79,9 @@ GitHub stores your code. Every push starts a build on Vercel, which serves the f
 
 ### API
 
-A phone, a serverless function and an external API. Drawn as a sketch.
+A phone, a serverless function and an external API. 
+
+Drawn as a sketch.
 
 **Data flow**
 
@@ -97,7 +105,9 @@ Every push to GitHub starts a build on Vercel. Vercel serves the built files in 
 
 ### Real-time
 
-Many phones and one big screen, through a server. Drawn in the style of a design tool.
+Many phones and one big screen, through a server. 
+
+Drawn in the style of a design tool.
 
 **Data flow**
 
@@ -120,7 +130,9 @@ Every push to GitHub updates two hosts. Netlify builds the Vite app and serves i
 
 ### Hardware
 
-An Arduino, a laptop and a database. Drawn in the style of pen and paper.
+An Arduino, a laptop and a database. 
+
+Drawn in the style of pen and paper.
 
 **Data flow**
 
