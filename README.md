@@ -1,14 +1,16 @@
 # Architecture Diagram
 
-Someone who has never seen your project should understand how it is built in 30 seconds: which devices and servers are involved, what runs on each of them, and how the data moves between them when someone uses it.
+Someone who has never seen your project should understand how it is built in 30 seconds.
 
-An architecture diagram shows exactly that. It's also the first thing you show whenever you explain your code: in a presentation, at a jury or in a code review.
+ Which devices and servers are involved, what runs on each of them, and how the data moves between them when someone uses it. An architecture diagram shows exactly that. It's also the first thing you show whenever you explain your code: in a presentation, at a jury or in a code review.
 
-![The API example as one diagram, with the four questions pointed out: where it runs, what it's built with, where it's deployed and how the data flows](images/overview.png)
+![Example as one diagram, with the four questions pointed out: where it runs, what it's built with, where it's deployed and how the data flows](images/overview.png)
 
 ## How
 
-Add an architecture diagram to the README of your repo. Keep it to one screen. It answers four questions.
+Add an architecture diagram to the README of your repo.
+
+Keep it to one screen. It answers four questions.
 
 **1. Where does it run?**\
 Every device, server and service involved: a phone, a laptop, a big screen, a Node server, a database, an Arduino, an external API.
